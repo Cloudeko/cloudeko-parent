@@ -46,7 +46,7 @@
 
     <github.repository>cloudeko-parent</github.repository>
 
-    <vertx.version>5.2.4</vertx.version>
+    <vertx.version>5.2.5</vertx.version>
     <protobuf.version>4.36.2</protobuf.version>
     <google-common-protos.version>2.84.0</google-common-protos.version>
     <cel.version>0.15.0</cel.version>
