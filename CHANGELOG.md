@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.1](https://github.com/Cloudeko/cloudeko-parent/compare/v0.1.0...v0.1.1) (2026-12-18)
+
+
+### Dependencies
+
+* update dependency com.google.api.grpc:proto-google-common-protos to v2.85.0 ([#3](https://github.com/Cloudeko/cloudeko-parent/issues/3)) ([e394064](https://github.com/Cloudeko/cloudeko-parent/commit/e394064827ceba3d1a9088d6489aa9485aeb81d2))
+* update dependency io.vertx:vertx-dependencies to v5.2.5 ([#2](https://github.com/Cloudeko/cloudeko-parent/issues/2)) ([160a708](https://github.com/Cloudeko/cloudeko-parent/commit/160a70863cbba0f9c849f87ab0557a037015db67))
+
 ## 0.1.0 (2026-12-18)
 
 

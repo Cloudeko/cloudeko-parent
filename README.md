@@ -28,7 +28,7 @@ A project overrides a version by setting its property, such as `<protobuf.versio
    <parent>
      <groupId>dev.cloudeko</groupId>
      <artifactId>cloudeko-parent</artifactId>
-     <version>0.1.1-SNAPSHOT</version>
+     <version>0.1.1</version>
      <relativePath/>
    </parent>
 
