@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.2](https://github.com/Cloudeko/cloudeko-parent/compare/v0.1.1...v0.1.2) (2026-12-19)
+
+
+### Dependencies
+
+* update dependency dev.cel:cel to v0.16.0 ([#7](https://github.com/Cloudeko/cloudeko-parent/issues/7)) ([48f4f33](https://github.com/Cloudeko/cloudeko-parent/commit/48f4f33d5ee1074663f905fcaffe91caea826a94))
+
 ## [0.1.1](https://github.com/Cloudeko/cloudeko-parent/compare/v0.1.0...v0.1.1) (2026-12-18)
 
 
