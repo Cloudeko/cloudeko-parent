@@ -49,7 +49,7 @@
     <vertx.version>5.2.5</vertx.version>
     <protobuf.version>4.36.2</protobuf.version>
     <google-common-protos.version>2.85.0</google-common-protos.version>
-    <cel.version>0.15.0</cel.version>
+    <cel.version>0.16.0</cel.version>
 
     <testcontainers.version>2.0.5</testcontainers.version>
     <postgresql.version>42.7.15</postgresql.version>
