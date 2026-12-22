@@ -23,7 +23,7 @@ A project overrides a version by setting its property, such as `<protobuf.versio
 
 1. Set the parent in the root `pom.xml` of the project, and the name of its repository in `github.repository`:
 
-   <!-- x-release-please-start-version -->
+   <!-- x-release-please-released-start-version -->
    ```xml
    <parent>
      <groupId>dev.cloudeko</groupId>
@@ -43,7 +43,7 @@ A project overrides a version by setting its property, such as `<protobuf.versio
      </repository>
    </repositories>
    ```
-   <!-- x-release-please-end -->
+   <!-- x-release-please-released-end -->
 
    Maven reads the parent from the repositories of the project, so the project lists `github` too.
 
