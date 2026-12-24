@@ -39,6 +39,10 @@
     </snapshotRepository>
   </distributionManagement>
 
+  <modules>
+    <module>cloudeko-parent-protoc</module>
+  </modules>
+
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
@@ -69,6 +73,7 @@
     <protobuf-maven-plugin.version>5.1.13</protobuf-maven-plugin.version>
     <templating-maven-plugin.version>3.2.1</templating-maven-plugin.version>
     <native-maven-plugin.version>1.1.21</native-maven-plugin.version>
+    <cloudeko-parent-protoc.version>0.1.2</cloudeko-parent-protoc.version><!-- x-release-please-released-version -->
   </properties>
 
   <dependencyManagement>
@@ -245,6 +250,57 @@
           <configuration>
             <protoc>${protobuf.version}</protoc>
           </configuration>
+          <executions>
+            <!-- These write the metadata that a native image needs for the messages of a module into its jar. The second
+                 reads the messages of tables in src/main/schema, which can have the names of messages of a service. -->
+            <execution>
+              <id>native-metadata</id>
+              <goals>
+                <goal>generate</goal>
+              </goals>
+              <configuration>
+                <javaEnabled>false</javaEnabled>
+                <embedSourcesInClassOutputs>false</embedSourcesInClassOutputs>
+                <failOnMissingSources>false</failOnMissingSources>
+                <plugins combine.self="override">
+                  <plugin kind="jvm-maven">
+                    <groupId>dev.cloudeko</groupId>
+                    <artifactId>cloudeko-parent-protoc</artifactId>
+                    <version>${cloudeko-parent-protoc.version}</version>
+                    <mainClass>dev.cloudeko.parent.protoc.NativeMetadataGenerator</mainClass>
+                    <options>${project.groupId}/${project.artifactId}/protobuf</options>
+                    <outputDirectory>${project.build.outputDirectory}</outputDirectory>
+                    <registerAsCompilationRoot>false</registerAsCompilationRoot>
+                  </plugin>
+                </plugins>
+              </configuration>
+            </execution>
+            <execution>
+              <id>native-metadata-schema</id>
+              <goals>
+                <goal>generate</goal>
+              </goals>
+              <configuration>
+                <sourceDirectories>
+                  <sourceDirectory>${project.basedir}/src/main/schema</sourceDirectory>
+                </sourceDirectories>
+                <javaEnabled>false</javaEnabled>
+                <embedSourcesInClassOutputs>false</embedSourcesInClassOutputs>
+                <failOnMissingSources>false</failOnMissingSources>
+                <plugins combine.self="override">
+                  <plugin kind="jvm-maven">
+                    <groupId>dev.cloudeko</groupId>
+                    <artifactId>cloudeko-parent-protoc</artifactId>
+                    <version>${cloudeko-parent-protoc.version}</version>
+                    <mainClass>dev.cloudeko.parent.protoc.NativeMetadataGenerator</mainClass>
+                    <options>${project.groupId}/${project.artifactId}/schema</options>
+                    <outputDirectory>${project.build.outputDirectory}</outputDirectory>
+                    <registerAsCompilationRoot>false</registerAsCompilationRoot>
+                  </plugin>
+                </plugins>
+              </configuration>
+            </execution>
+          </executions>
         </plugin>
         <plugin>
           <groupId>org.codehaus.mojo</groupId>
@@ -280,6 +336,18 @@
               <artifactId>native-maven-plugin</artifactId>
               <extensions>true</extensions>
               <configuration>
+                <!-- netty-codec-http initializes all of io.netty at build time. Two parts of netty cannot be built that
+                     way:
+                     - The netty-tcnative, OpenSSL engine and QUIC codec classes call native libraries when they
+                       initialize, and those libraries load only at run time.
+                     - Netty turns off Unsafe on Java 25 and then frees direct buffers through downcall handles to
+                       malloc and free, which build-time initialization makes constants that native-image cannot
+                       compile. With Unsafe, netty frees them through Unsafe.invokeCleaner instead.
+                     A binary with arguments of its own adds them with combine.children="append". -->
+                <buildArgs>
+                  <buildArg>--initialize-at-run-time=io.netty.internal.tcnative,io.netty.handler.ssl,io.netty.handler.codec.quic</buildArg>
+                  <buildArg>-Dio.netty.noUnsafe=false</buildArg>
+                </buildArgs>
                 <metadataRepository>
                   <enabled>true</enabled>
                   <!-- Netty 4.2 has its own metadata. The metadata of Netty 4.1 in the repository would replace it. -->

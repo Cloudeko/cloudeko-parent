@@ -1,0 +1,14 @@
+syntax = "proto3";
+
+package plant.v1;
+
+option java_package = "dev.cloudeko.parent.protoc.plant";
+option java_outer_classname = "Units";
+
+enum Unit {
+  KILOWATT = 0;
+}
+
+message Conversion {
+  double factor = 1;
+}

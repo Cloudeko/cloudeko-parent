@@ -1,0 +1,49 @@
+syntax = "proto3";
+
+package plant.v1;
+
+import "google/protobuf/descriptor.proto";
+import "google/protobuf/struct.proto";
+import "google/protobuf/timestamp.proto";
+import "google/protobuf/wrappers.proto";
+import "plant/v1/unit.proto";
+
+option java_multiple_files = true;
+option java_outer_classname = "PlantProto";
+option java_package = "dev.cloudeko.parent.protoc.plant";
+
+extend google.protobuf.FieldOptions {
+  Label label = 50001;
+}
+
+message Label {
+  string text = 1;
+}
+
+message Pump {
+  enum State {
+    STOPPED = 0;
+    RUNNING = 1;
+  }
+
+  message Motor {
+    double power = 1;
+    Unit unit = 2;
+  }
+
+  string id = 1 [(label).text = "Name"];
+  State state = 2;
+  Motor motor = 3;
+  google.protobuf.Timestamp start_time = 4;
+  map<string, google.protobuf.Int32Value> readings = 5;
+  Pump backup = 6;
+  google.protobuf.Value note = 7;
+}
+
+message Valve {
+  bool open = 1;
+}
+
+enum Medium {
+  WATER = 0;
+}
