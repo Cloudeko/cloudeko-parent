@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.3](https://github.com/Cloudeko/cloudeko-parent/compare/v0.1.2...v0.1.3) (2026-12-24)
+
+
+### Fixes
+
+* native images get the metadata of generated messages from the parent ([5dbe27f](https://github.com/Cloudeko/cloudeko-parent/commit/5dbe27f0d0f075c082f5002713f70767b601373a))
+
 ## [0.1.2](https://github.com/Cloudeko/cloudeko-parent/compare/v0.1.1...v0.1.2) (2026-12-19)
 
 
